@@ -1,0 +1,19 @@
+{
+  "name": "atelier-dom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "webpack --mode production",
+    "start": "webpack serve --mode development",
+    "watch": "webpack --watch --mode development",
+    "start:api": "json-server --watch db/db.json --host localhost --port 4545 --middlewares server/auth-middleware.cjs",
+    "serve:php": "php -S 127.0.0.1:8000"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4",
+    "webpack": "^5.111.0",
+    "webpack-cli": "^7.2.3",
+    "webpack-dev-server": "^6.4.1"
+  }
+}

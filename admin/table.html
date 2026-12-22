@@ -1,0 +1,95 @@
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<title>Управление базой данных</title>
+	<link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+
+
+	<main class="main">
+		<div id="container" class="container">
+			<h1 class="title-page">Список услуг</h1>
+			<label>
+				<select name="typeItem" id="typeItem">
+					<option value="">Все услуги</option>
+				</select>
+				выбрать тип
+			</label>
+			<label class="admin-search-label" for="admin-search">Поиск по типу услуги и видам работ
+				<input
+					class="search_input admin-search-input"
+					id="admin-search"
+					type="search"
+					placeholder="Введите тип услуги или вид работ"
+					autocomplete="off"
+				>
+			</label>
+			<p id="admin-data-status" class="admin-data-status" role="status" aria-live="polite"></p>
+			<div class="table__wrapper">
+				<table id="table" class="table">
+					<thead>
+					<tr>
+						<th class="table-th th-id" scope="col" data-sort-key="id">ID<span class="svg_ui"><svg class="icon-sort"><use xlink:href="./img/sprite.svg#sorting"></use></svg></span>
+						</th>
+						<th class="table-th th-type" scope="col" data-sort-key="type">Тип услуги<span class="svg_ui"><svg class="icon-sort"><use xlink:href="./img/sprite.svg#sorting"></use></svg></span>
+						</th>
+						<th class="table-th th-name" scope="col" data-sort-key="name">Виды работ<span class="svg_ui"><svg class="icon-sort"><use xlink:href="./img/sprite.svg#sorting"></use></svg></span>
+						</th>
+						<th class="table-th th-units" scope="col" data-sort-key="units">Единицы измерения<span class="svg_ui"><svg class="icon-sort"><use xlink:href="./img/sprite.svg#sorting"></use></svg></span>
+						</th>
+						<th class="table-th th-cost" scope="col" data-sort-key="cost">Цена за единицу<span class="svg_ui"><svg class="icon-sort"><use xlink:href="./img/sprite.svg#sorting"></use></svg></span></th>
+						<th class="table-th th-handler" scope="col">Действия</th>
+					</tr>
+					</thead>
+					<tbody id="tbody" class="tbody">
+					</tbody>
+				</table>
+			</div>
+			<button class="button btn-addItem">
+				<span class="svg_ui">
+					<svg class="icon-btn-addItem">
+						<use xlink:href="./img/sprite.svg#plus"></use>
+					</svg>
+				</span><span>Добавить Услугу</span>
+			</button>
+		</div>
+	</main>
+
+	<div class="modal__overlay" id="modal">
+		<div class="modal">
+			<button class="button button__close">
+			<span class="svg_ui">
+				<svg class="icon__close">
+					<use xlink:href="./img/sprite.svg#close_modal"></use>
+				</svg>
+			</span>
+			</button>
+			<h3 class="modal__header">Добавление новой услуги</h3>
+			<form id="admin-item-form">
+				<label class="label">
+					<input id="type" class="input input__type" placeholder="Тип услуги*" required>
+				</label>
+
+				<label class="label">
+					<input id="name" class="input input__name" placeholder="Виды работ*" required>
+				</label>
+
+				<label class="label">
+					<input id="units" class="input input__units" placeholder="Единицы измерения*" required>
+				</label>
+
+				<label class="label">
+					<input id="cost" class="input input__cost" placeholder="Цена*" inputmode="decimal" required>
+				</label>
+
+				<p id="admin-item-status" class="admin-item-status" role="alert" aria-live="assertive"></p>
+				<button type="submit" class="button button-ui_firm"><span>Сохранить</span></button>
+				<button type="button" class="button cancel-button"><span>Отмена</span></button>
+			</form>
+		</div>
+	</div>
+	<script src="../dist/admin.js" defer></script>
+</body>
+</html>
